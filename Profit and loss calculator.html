@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profit &amp; Loss Calculator</title>
+  <style>
+    /* Default Theme: Slate Blue */
+    :root,
+    [data-theme="slate"] {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-subtle: #f9fafb;
+      --surface-hover: #fafafa;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --input-border: #d1d5db;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-focus: rgba(37, 99, 235, 0.15);
+      --danger: #dc2626;
+      --danger-hover: #b91c1c;
+      --danger-focus: rgba(220, 38, 38, 0.12);
+      --danger-soft-bg: #fef2f2;
+      --danger-soft-border: #fecaca;
+      --edit-soft-bg: #eff6ff;
+      --edit-soft-hover: #dbeafe;
+      --edit-soft-border: #bfdbfe;
+      --save-bg: #16a34a;
+      --save-hover: #15803d;
+      --cancel-bg: #f3f4f6;
+      --cancel-hover: #e5e7eb;
+      --cancel-text: #374151;
+      --cancel-border: #d1d5db;
+      --badge-bg: rgba(255, 255, 255, 0.72);
+      --profit-bg: #dcfce7;
+      --profit-text: #166534;
+      --profit-border: #86efac;
+      --loss-bg: #fee2e2;
+      --loss-text: #991b1b;
+      --loss-border: #fca5a5;
+      --even-bg: #f3f4f6;
+      --even-text: #374151;
+      --even-border: #d1d5db;
+      --radius: 12px;
+      --shadow: 0 2px 8px rgba(17, 24, 39, 0.06);
+    }
+
+    /* Theme 2: Emerald Ledger */
+    [data-theme="emerald"] {
+      --bg: #f0fdf4;
+      --surface: #ffffff;
+      --surface-subtle: #f6fef9;
+      --surface-hover: #ecfdf5;
+      --text: #0f291e;
+      --muted: #4b6b5c;
+      --border: #d1fae5;
+      --input-border: #a7f3d0;
+      --primary: #059669;
+      --primary-hover: #047857;
+      --primary-focus: rgba(5, 150, 105, 0.16);
+      --danger: #dc2626;
+      --danger-hover: #b91c1c;
+      --danger-focus: rgba(220, 38, 38, 0.12);
+      --danger-soft-bg: #fef2f2;
+      --danger-soft-border: #fecaca;
+      --edit-soft-bg: #ecfdf5;
+      --edit-soft-hover: #d1fae5;
+      --edit-soft-border: #6ee7b7;
+      --save-bg: #0d9488;
+      --save-hover: #0f766e;
+      --cancel-bg: #f0fdf4;
+      --cancel-hover: #dcfce7;
+      --cancel-text: #14532d;
+      --cancel-border: #bbf7d0;
+      --badge-bg: rgba(255, 255, 255, 0.75);
+      --profit-bg: #bbf7d0;
+      --profit-text: #14532d;
+      --profit-border: #4ade80;
+      --loss-bg: #fee2e2;
+      --loss-text: #991b1b;
+      --loss-border: #fca5a5;
+      --even-bg: #e6f4ea;
+      --even-text: #1f3b2d;
+      --even-border: #b7dfc4;
+      --shadow: 0 2px 8px rgba(15, 41, 30, 0.06);
+    }
+
+    /* Theme 3: Warm Amber */
+    [data-theme="amber"] {
+      --bg: #fffbeb;
+      --surface: #ffffff;
+      --surface-subtle: #fefcf3;
+      --surface-hover: #fef9e7;
+      --text: #291d0e;
+      --muted: #786145;
+      --border: #fde68a;
+      --input-border: #fcd34d;
+      --primary: #d97706;
+      --primary-hover: #b45309;
+      --primary-focus: rgba(217, 119, 6, 0.16);
+      --danger: #c2410c;
+      --danger-hover: #9a3412;
+      --danger-focus: rgba(194, 65, 12, 0.14);
+      --danger-soft-bg: #fff7ed;
+      --danger-soft-border: #fed7aa;
+      --edit-soft-bg: #fef3c7;
+      --edit-soft-hover: #fde68a;
+      --edit-soft-border: #fbbf24;
+      --save-bg: #15803d;
+      --save-hover: #166534;
+      --cancel-bg: #fefce8;
+      --cancel-hover: #fef08a;
+      --cancel-text: #422006;
+      --cancel-border: #fde047;
+      --badge-bg: rgba(255, 255, 255, 0.78);
+      --profit-bg: #dcfce7;
+      --profit-text: #166534;
+      --profit-border: #86efac;
+      --loss-bg: #ffedd5;
+      --loss-text: #9a3412;
+      --loss-border: #fdba74;
+      --even-bg: #fef3c7;
+      --even-text: #451a03;
+      --even-border: #fcd34d;
+      --shadow: 0 2px 8px rgba(41, 29, 14, 0.06);
+    }
+
+    /* Theme 4: Midnight Dark */
+    [data-theme="midnight"] {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-subtle: #162032;
+      --surface-hover: #26354d;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #334155;
+      --input-border: #475569;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --primary-focus: rgba(59, 130, 246, 0.25);
+      --danger: #f87171;
+      --danger-hover: #ef4444;
+      --danger-focus: rgba(248, 113, 113, 0.2);
+      --danger-soft-bg: rgba(127, 29, 29, 0.35);
+      --danger-soft-border: #991b1b;
+      --edit-soft-bg: rgba(30, 58, 138, 0.45);
+      --edit-soft-hover: rgba(37, 99, 235, 0.55);
+      --edit-soft-border: #3b82f6;
+      --save-bg: #16a34a;
+      --save-hover: #15803d;
+      --cancel-bg: #334155;
+      --cancel-hover: #475569;
+      --cancel-text: #f1f5f9;
+      --cancel-border: #64748b;
+      --badge-bg: rgba(15, 23, 42, 0.45);
+      --profit-bg: rgba(20, 83, 45, 0.65);
+      --profit-text: #86efac;
+      --profit-border: #22c55e;
+      --loss-bg: rgba(127, 29, 29, 0.65);
+      --loss-text: #fca5a5;
+      --loss-border: #ef4444;
+      --even-bg: #334155;
+      --even-text: #e2e8f0;
+      --even-border: #64748b;
+      --shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 24px 16px 48px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    header h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Theme Switcher */
+    .theme-switcher {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 10px;
+      box-shadow: var(--shadow);
+    }
+
+    .theme-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-right: 2px;
+      white-space: nowrap;
+    }
+
+    .theme-btn {
+      padding: 6px 10px;
+      font-size: 0.8rem;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--text);
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .theme-btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--border);
+    }
+
+    .theme-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+
+    .swatch-slate { background-color: #2563eb; }
+    .swatch-emerald { background-color: #059669; }
+    .swatch-amber { background-color: #d97706; }
+    .swatch-midnight { background-color: #0f172a; }
+
+    /* Status Banner */
+    .status-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 20px;
+      border-radius: var(--radius);
+      border: 1px solid var(--even-border);
+      background-color: var(--even-bg);
+      color: var(--even-text);
+      margin-bottom: 20px;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .status-banner.status-profit {
+      background-color: var(--profit-bg);
+      color: var(--profit-text);
+      border-color: var(--profit-border);
+    }
+
+    .status-banner.status-loss {
+      background-color: var(--loss-bg);
+      color: var(--loss-text);
+      border-color: var(--loss-border);
+    }
+
+    .status-banner.status-even {
+      background-color: var(--even-bg);
+      color: var(--even-text);
+      border-color: var(--even-border);
+    }
+
+    .status-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background-color: var(--badge-bg);
+    }
+
+    .status-amount {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .status-sub {
+      font-size: 0.9rem;
+      opacity: 0.92;
+    }
+
+    /* Dashboard Cards */
+    .dashboard {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .card-value {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .card-value.positive {
+      color: var(--profit-text);
+    }
+
+    .card-value.negative {
+      color: var(--loss-text);
+    }
+
+    /* Input Section */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .panel-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr auto;
+      gap: 12px;
+      align-items: end;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    input[type="text"],
+    input[type="number"] {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--input-border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      color: var(--text);
+      background-color: var(--surface);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.2s ease;
+    }
+
+    input[type="text"]:focus,
+    input[type="number"]:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-focus);
+    }
+
+    input.invalid {
+      border-color: var(--danger);
+      box-shadow: 0 0 0 3px var(--danger-focus);
+    }
+
+    .error-msg {
+      color: var(--danger);
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-top: 10px;
+      min-height: 20px;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 10px 16px;
+      transition: background-color 0.15s ease, opacity 0.15s ease, border-color 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #ffffff;
+      height: 42px;
+      white-space: nowrap;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .btn-danger-outline {
+      background-color: transparent;
+      color: var(--danger);
+      border: 1px solid var(--danger-soft-border);
+      padding: 8px 14px;
+      font-size: 0.85rem;
+    }
+
+    .btn-danger-outline:hover:not(:disabled) {
+      background-color: var(--danger-soft-bg);
+      border-color: var(--danger);
+    }
+
+    .btn-danger-outline:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 0.82rem;
+      border-radius: 6px;
+    }
+
+    .btn-edit {
+      background-color: var(--edit-soft-bg);
+      color: var(--primary);
+      border: 1px solid var(--edit-soft-border);
+    }
+
+    .btn-edit:hover {
+      background-color: var(--edit-soft-hover);
+    }
+
+    .btn-delete {
+      background-color: var(--danger-soft-bg);
+      color: var(--danger);
+      border: 1px solid var(--danger-soft-border);
+    }
+
+    .btn-delete:hover {
+      background-color: var(--loss-bg);
+    }
+
+    .btn-save {
+      background-color: var(--save-bg);
+      color: #ffffff;
+    }
+
+    .btn-save:hover {
+      background-color: var(--save-hover);
+    }
+
+    .btn-cancel {
+      background-color: var(--cancel-bg);
+      color: var(--cancel-text);
+      border: 1px solid var(--cancel-border);
+    }
+
+    .btn-cancel:hover {
+      background-color: var(--cancel-hover);
+    }
+
+    /* Table */
+    .table-wrapper {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      min-width: 780px;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+      vertical-align: middle;
+    }
+
+    th {
+      background-color: var(--surface-subtle);
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    tbody tr:hover {
+      background-color: var(--surface-hover);
+    }
+
+    .num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .actions-cell {
+      white-space: nowrap;
+      display: flex;
+      gap: 6px;
+      justify-content: flex-end;
+    }
+
+    .profit-text {
+      color: var(--profit-text);
+      font-weight: 600;
+    }
+
+    .loss-text {
+      color: var(--loss-text);
+      font-weight: 600;
+    }
+
+    .even-text {
+      color: var(--even-text);
+      font-weight: 600;
+    }
+
+    .inline-input {
+      padding: 6px 8px !important;
+      font-size: 0.86rem !important;
+      min-width: 76px;
+    }
+
+    .inline-name {
+      min-width: 130px !important;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 44px 20px;
+      color: var(--muted);
+    }
+
+    .empty-state h3 {
+      font-size: 1.05rem;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .empty-state p {
+      font-size: 0.92rem;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1024px) {
+      .dashboard {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .form-grid .btn-primary {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 16px 12px 36px;
+      }
+
+      header h1 {
+        font-size: 1.45rem;
+      }
+
+      .theme-switcher {
+        width: 100%;
+        flex-wrap: wrap;
+      }
+
+      .dashboard {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+
+      .dashboard .card:last-child {
+        grid-column: 1 / -1;
+      }
+
+      .card-value {
+        font-size: 1.15rem;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .status-amount {
+        font-size: 1.1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Profit &amp; Loss Calculator</h1>
+        <p>Track inventory quantities, purchase costs, selling prices, and net margins in real time.</p>
+      </div>
+
+      <div class="theme-switcher" role="group" aria-label="Color Scheme">
+        <span class="theme-label">Theme:</span>
+        <button type="button" class="theme-btn active" data-theme-choice="slate">
+          <span class="swatch swatch-slate"></span> Slate Blue
+        </button>
+        <button type="button" class="theme-btn" data-theme-choice="emerald">
+          <span class="swatch swatch-emerald"></span> Emerald
+        </button>
+        <button type="button" class="theme-btn" data-theme-choice="amber">
+          <span class="swatch swatch-amber"></span> Warm Amber
+        </button>
+        <button type="button" class="theme-btn" data-theme-choice="midnight">
+          <span class="swatch swatch-midnight"></span> Midnight
+        </button>
+      </div>
+    </header>
+
+    <!-- 6. Profit and Loss Status Indicator -->
+    <section id="statusBanner" class="status-banner status-even" aria-live="polite">
+      <div class="status-left">
+        <span id="statusBadge" class="status-badge">BREAK EVEN</span>
+        <span id="statusAmount" class="status-amount">$0.00</span>
+      </div>
+      <span id="statusSub" class="status-sub">Revenue equals total investment.</span>
+    </section>
+
+    <!-- 5. Dashboard Summary Cards -->
+    <section class="dashboard" aria-label="Financial Summary">
+      <div class="card">
+        <div class="card-label">Total Items</div>
+        <div id="totalItemsCard" class="card-value">0</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Total Investment</div>
+        <div id="totalInvestmentCard" class="card-value">$0.00</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Expected Revenue</div>
+        <div id="expectedRevenueCard" class="card-value">$0.00</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Net Profit/Loss</div>
+        <div id="netProfitLossCard" class="card-value">$0.00</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Profit Margin</div>
+        <div id="profitMarginCard" class="card-value">0.00%</div>
+      </div>
+    </section>
+
+    <!-- 2. User Input Section -->
+    <section class="panel" aria-label="Add Inventory Item">
+      <div class="panel-header">
+        <h2 class="panel-title">Add New Item</h2>
+      </div>
+      <form id="itemForm" class="form-grid" novalidate>
+        <div class="form-group">
+          <label for="itemName">Item Name</label>
+          <input
+            type="text"
+            id="itemName"
+            name="itemName"
+            placeholder="e.g., Wireless Mouse"
+            autocomplete="off"
+            required
+          />
+        </div>
+        <div class="form-group">
+          <label for="itemQuantity">Quantity</label>
+          <input
+            type="number"
+            id="itemQuantity"
+            name="itemQuantity"
+            placeholder="0"
+            min="0"
+            step="1"
+            required
+          />
+        </div>
+        <div class="form-group">
+          <label for="purchasePrice">Purchase Price ($)</label>
+          <input
+            type="number"
+            id="purchasePrice"
+            name="purchasePrice"
+            placeholder="0.00"
+            min="0"
+            step="0.01"
+            required
+          />
+        </div>
+        <div class="form-group">
+          <label for="sellingPrice">Selling Price ($)</label>
+          <input
+            type="number"
+            id="sellingPrice"
+            name="sellingPrice"
+            placeholder="0.00"
+            min="0"
+            step="0.01"
+            required
+          />
+        </div>
+        <button type="submit" class="btn-primary">Add Item</button>
+      </form>
+      <div id="formError" class="error-msg" role="alert"></div>
+    </section>
+
+    <!-- 3. Inventory Table -->
+    <section class="panel" aria-label="Inventory Items">
+      <div class="panel-header">
+        <h2 class="panel-title">Inventory Breakdown</h2>
+        <button id="clearAllBtn" type="button" class="btn-danger-outline" disabled>
+          Clear All Items
+        </button>
+      </div>
+
+      <div id="tableContainer" class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Item Name</th>
+              <th class="num">Quantity</th>
+              <th class="num">Purchase Price</th>
+              <th class="num">Selling Price</th>
+              <th class="num">Total Cost</th>
+              <th class="num">Total Value</th>
+              <th class="num">Profit/Loss</th>
+              <th class="num">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="inventoryBody"></tbody>
+        </table>
+      </div>
+
+      <div id="emptyState" class="empty-state" hidden>
+        <h3>No inventory items yet</h3>
+        <p>Add an item above to calculate total investment, expected revenue, and profit or loss.</p>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "profit_loss_calculator_items_v1";
+      const THEME_STORAGE_KEY = "profit_loss_calculator_theme_v1";
+      const VALID_THEMES = ["slate", "emerald", "amber", "midnight"];
+
+      let items = [];
+      let editingId = null;
+
+      // DOM References
+      const themeButtons = document.querySelectorAll("[data-theme-choice]");
+      const itemForm = document.getElementById("itemForm");
+      const itemNameInput = document.getElementById("itemName");
+      const itemQuantityInput = document.getElementById("itemQuantity");
+      const purchasePriceInput = document.getElementById("purchasePrice");
+      const sellingPriceInput = document.getElementById("sellingPrice");
+      const formError = document.getElementById("formError");
+
+      const statusBanner = document.getElementById("statusBanner");
+      const statusBadge = document.getElementById("statusBadge");
+      const statusAmount = document.getElementById("statusAmount");
+      const statusSub = document.getElementById("statusSub");
+
+      const totalItemsCard = document.getElementById("totalItemsCard");
+      const totalInvestmentCard = document.getElementById("totalInvestmentCard");
+      const expectedRevenueCard = document.getElementById("expectedRevenueCard");
+      const netProfitLossCard = document.getElementById("netProfitLossCard");
+      const profitMarginCard = document.getElementById("profitMarginCard");
+
+      const inventoryBody = document.getElementById("inventoryBody");
+      const tableContainer = document.getElementById("tableContainer");
+      const emptyState = document.getElementById("emptyState");
+      const clearAllBtn = document.getElementById("clearAllBtn");
+
+      // Theme Handling
+      function applyTheme(themeName) {
+        const chosen = VALID_THEMES.includes(themeName) ? themeName : "slate";
+        document.documentElement.setAttribute("data-theme", chosen);
+
+        themeButtons.forEach((btn) => {
+          const isActive = btn.getAttribute("data-theme-choice") === chosen;
+          btn.classList.toggle("active", isActive);
+          btn.setAttribute("aria-pressed", String(isActive));
+        });
+
+        try {
+          localStorage.setItem(THEME_STORAGE_KEY, chosen);
+        } catch (err) {
+          console.error("Failed to save theme to Local Storage:", err);
+        }
+      }
+
+      function loadSavedTheme() {
+        try {
+          const saved = localStorage.getItem(THEME_STORAGE_KEY);
+          return VALID_THEMES.includes(saved) ? saved : "slate";
+        } catch (err) {
+          return "slate";
+        }
+      }
+
+      themeButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          applyTheme(btn.getAttribute("data-theme-choice"));
+        });
+      });
+
+      // Formatting Helpers
+      function formatCurrency(value) {
+        const safeVal = Number.isFinite(value) ? value : 0;
+        const absFormatted = Math.abs(safeVal).toLocaleString("en-US", {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        });
+        return safeVal < 0 ? `-$${absFormatted}` : `$${absFormatted}`;
+      }
+
+      function formatQuantity(qty) {
+        return Number(qty).toLocaleString("en-US", {
+          maximumFractionDigits: 4
+        });
+      }
+
+      // Item Math
+      function calculateItemMetrics(item) {
+        const qty = Number(item.quantity);
+        const purchase = Number(item.purchasePrice);
+        const selling = Number(item.sellingPrice);
+
+        const totalCost = qty * purchase;
+        const totalValue = qty * selling;
+        const profitLoss = (selling - purchase) * qty;
+
+        return {
+          totalCost,
+          totalValue,
+          profitLoss
+        };
+      }
+
+      // Overall Totals
+      function calculateTotals(list) {
+        let totalQuantity = 0;
+        let totalInvestment = 0;
+        let totalRevenue = 0;
+
+        for (const item of list) {
+          const qty = Number(item.quantity);
+          const { totalCost, totalValue } = calculateItemMetrics(item);
+          totalQuantity += qty;
+          totalInvestment += totalCost;
+          totalRevenue += totalValue;
+        }
+
+        const netProfitLoss = totalRevenue - totalInvestment;
+        const profitMargin =
+          totalRevenue === 0 ? 0 : (netProfitLoss / totalRevenue) * 100;
+
+        return {
+          totalQuantity,
+          totalInvestment,
+          totalRevenue,
+          netProfitLoss,
+          profitMargin
+        };
+      }
+
+      // LocalStorage Persistence
+      function saveToStorage() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+        } catch (err) {
+          console.error("Failed to save to Local Storage:", err);
+        }
+      }
+
+      function loadFromStorage() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return [];
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed)) return [];
+
+          return parsed
+            .filter(
+              (entry) =>
+                entry &&
+                typeof entry.name === "string" &&
+                entry.name.trim().length > 0 &&
+                Number.isFinite(Number(entry.quantity)) &&
+                Number(entry.quantity) >= 0 &&
+                Number.isFinite(Number(entry.purchasePrice)) &&
+                Number(entry.purchasePrice) >= 0 &&
+                Number.isFinite(Number(entry.sellingPrice)) &&
+                Number(entry.sellingPrice) >= 0
+            )
+            .map((entry) => ({
+              id: entry.id || `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+              name: entry.name.trim(),
+              quantity: Number(entry.quantity),
+              purchasePrice: Number(entry.purchasePrice),
+              sellingPrice: Number(entry.sellingPrice)
+            }));
+        } catch (err) {
+          console.error("Failed to load from Local Storage:", err);
+          return [];
+        }
+      }
+
+      // Validation
+      function validateItemInput(name, qtyRaw, purchaseRaw, sellingRaw) {
+        const trimmedName = name.trim();
+        const qty = Number(qtyRaw);
+        const purchase = Number(purchaseRaw);
+        const selling = Number(sellingRaw);
+
+        const invalidFields = [];
+        if (!trimmedName) invalidFields.push("name");
+        if (qtyRaw === "" || !Number.isFinite(qty) || qty < 0) invalidFields.push("qty");
+        if (purchaseRaw === "" || !Number.isFinite(purchase) || purchase < 0) {
+          invalidFields.push("purchase");
+        }
+        if (sellingRaw === "" || !Number.isFinite(selling) || selling < 0) {
+          invalidFields.push("selling");
+        }
+
+        if (!trimmedName) {
+          return { valid: false, message: "Please enter an item name.", invalidFields };
+        }
+        if (qtyRaw === "" || !Number.isFinite(qty)) {
+          return { valid: false, message: "Please enter a valid quantity.", invalidFields };
+        }
+        if (qty < 0) {
+          return { valid: false, message: "Quantity cannot be negative.", invalidFields };
+        }
+        if (purchaseRaw === "" || !Number.isFinite(purchase)) {
+          return { valid: false, message: "Please enter a valid purchase price.", invalidFields };
+        }
+        if (purchase < 0) {
+          return { valid: false, message: "Purchase price cannot be negative.", invalidFields };
+        }
+        if (sellingRaw === "" || !Number.isFinite(selling)) {
+          return { valid: false, message: "Please enter a valid selling price.", invalidFields };
+        }
+        if (selling < 0) {
+          return { valid: false, message: "Selling price cannot be negative.", invalidFields };
+        }
+
+        return {
+          valid: true,
+          data: {
+            name: trimmedName,
+            quantity: qty,
+            purchasePrice: purchase,
+            sellingPrice: selling
+          }
+        };
+      }
+
+      function clearFieldValidationStyles() {
+        [itemNameInput, itemQuantityInput, purchasePriceInput, sellingPriceInput].forEach((el) =>
+          el.classList.remove("invalid")
+        );
+        formError.textContent = "";
+      }
+
+      function applyFieldValidationStyles(invalidFields) {
+        clearFieldValidationStyles();
+        const map = {
+          name: itemNameInput,
+          qty: itemQuantityInput,
+          purchase: purchasePriceInput,
+          selling: sellingPriceInput
+        };
+        invalidFields.forEach((key) => {
+          if (map[key]) map[key].classList.add("invalid");
+        });
+      }
+
+      // Render Dashboard & Status
+      function renderSummary() {
+        const totals = calculateTotals(items);
+
+        totalItemsCard.textContent = formatQuantity(totals.totalQuantity);
+        totalInvestmentCard.textContent = formatCurrency(totals.totalInvestment);
+        expectedRevenueCard.textContent = formatCurrency(totals.totalRevenue);
+        netProfitLossCard.textContent = formatCurrency(totals.netProfitLoss);
+        profitMarginCard.textContent = `${totals.profitMargin.toFixed(2)}%`;
+
+        netProfitLossCard.classList.remove("positive", "negative");
+        statusBanner.classList.remove("status-profit", "status-loss", "status-even");
+
+        if (totals.totalRevenue > totals.totalInvestment) {
+          statusBanner.classList.add("status-profit");
+          statusBadge.textContent = "PROFIT";
+          statusAmount.textContent = formatCurrency(totals.netProfitLoss);
+          statusSub.textContent = "Expected revenue exceeds total investment.";
+          netProfitLossCard.classList.add("positive");
+        } else if (totals.totalInvestment > totals.totalRevenue) {
+          statusBanner.classList.add("status-loss");
+          statusBadge.textContent = "LOSS";
+          statusAmount.textContent = formatCurrency(totals.netProfitLoss);
+          statusSub.textContent = "Total investment exceeds expected revenue.";
+          netProfitLossCard.classList.add("negative");
+        } else {
+          statusBanner.classList.add("status-even");
+          statusBadge.textContent = "BREAK EVEN";
+          statusAmount.textContent = formatCurrency(0);
+          statusSub.textContent = "Revenue equals total investment.";
+        }
+      }
+
+      // Escape HTML for safe text insertion
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      // Render Inventory Table
+      function renderTable() {
+        clearAllBtn.disabled = items.length === 0;
+
+        if (items.length === 0) {
+          tableContainer.hidden = true;
+          emptyState.hidden = false;
+          inventoryBody.innerHTML = "";
+          return;
+        }
+
+        tableContainer.hidden = false;
+        emptyState.hidden = true;
+
+        inventoryBody.innerHTML = items
+          .map((item) => {
+            const { totalCost, totalValue, profitLoss } = calculateItemMetrics(item);
+
+            if (item.id === editingId) {
+              return `
+                <tr data-id="${escapeHtml(item.id)}">
+                  <td>
+                    <input type="text" class="inline-input inline-name" data-field="name" value="${escapeHtml(item.name)}" aria-label="Edit item name" />
+                  </td>
+                  <td class="num">
+                    <input type="number" class="inline-input" data-field="quantity" min="0" step="1" value="${escapeHtml(item.quantity)}" aria-label="Edit quantity" />
+                  </td>
+                  <td class="num">
+                    <input type="number" class="inline-input" data-field="purchasePrice" min="0" step="0.01" value="${escapeHtml(item.purchasePrice)}" aria-label="Edit purchase price" />
+                  </td>
+                  <td class="num">
+                    <input type="number" class="inline-input" data-field="sellingPrice" min="0" step="0.01" value="${escapeHtml(item.sellingPrice)}" aria-label="Edit selling price" />
+                  </td>
+                  <td class="num">${formatCurrency(totalCost)}</td>
+                  <td class="num">${formatCurrency(totalValue)}</td>
+                  <td class="num ${profitLoss > 0 ? "profit-text" : profitLoss < 0 ? "loss-text" : "even-text"}">
+                    ${formatCurrency(profitLoss)}
+                  </td>
+                  <td class="actions-cell">
+                    <button type="button" class="btn-sm btn-save" data-action="save">Save</button>
+                    <button type="button" class="btn-sm btn-cancel" data-action="cancel">Cancel</button>
+                  </td>
+                </tr>
+              `;
+            }
+
+            const plClass =
+              profitLoss > 0 ? "profit-text" : profitLoss < 0 ? "loss-text" : "even-text";
+
+            return `
+              <tr data-id="${escapeHtml(item.id)}">
+                <td><strong>${escapeHtml(item.name)}</strong></td>
+                <td class="num">${formatQuantity(item.quantity)}</td>
+                <td class="num">${formatCurrency(item.purchasePrice)}</td>
+                <td class="num">${formatCurrency(item.sellingPrice)}</td>
+                <td class="num">${formatCurrency(totalCost)}</td>
+                <td class="num">${formatCurrency(totalValue)}</td>
+                <td class="num ${plClass}">${formatCurrency(profitLoss)}</td>
+                <td class="actions-cell">
+                  <button type="button" class="btn-sm btn-edit" data-action="edit">Edit</button>
+                  <button type="button" class="btn-sm btn-delete" data-action="delete">Delete</button>
+                </td>
+              </tr>
+            `;
+          })
+          .join("");
+      }
+
+      function renderAll() {
+        renderSummary();
+        renderTable();
+      }
+
+      // Event Listeners
+      itemForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const result = validateItemInput(
+          itemNameInput.value,
+          itemQuantityInput.value,
+          purchasePriceInput.value,
+          sellingPriceInput.value
+        );
+
+        if (!result.valid) {
+          applyFieldValidationStyles(result.invalidFields);
+          formError.textContent = result.message;
+          return;
+        }
+
+        clearFieldValidationStyles();
+
+        const newItem = {
+          id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+          ...result.data
+        };
+
+        items.push(newItem);
+        saveToStorage();
+        renderAll();
+
+        itemForm.reset();
+        itemNameInput.focus();
+      });
+
+      [itemNameInput, itemQuantityInput, purchasePriceInput, sellingPriceInput].forEach((input) => {
+        input.addEventListener("input", () => {
+          if (formError.textContent) {
+            clearFieldValidationStyles();
+          }
+        });
+      });
+
+      inventoryBody.addEventListener("click", function (e) {
+        const button = e.target.closest("button[data-action]");
+        if (!button) return;
+
+        const row = button.closest("tr[data-id]");
+        if (!row) return;
+
+        const id = row.getAttribute("data-id");
+        const action = button.getAttribute("data-action");
+
+        if (action === "edit") {
+          editingId = id;
+          formError.textContent = "";
+          renderTable();
+          const firstInput = row.querySelector('input[data-field="name"]');
+          if (firstInput) firstInput.focus();
+        } else if (action === "cancel") {
+          editingId = null;
+          formError.textContent = "";
+          renderTable();
+        } else if (action === "save") {
+          const nameEl = row.querySelector('input[data-field="name"]');
+          const qtyEl = row.querySelector('input[data-field="quantity"]');
+          const purchaseEl = row.querySelector('input[data-field="purchasePrice"]');
+          const sellingEl = row.querySelector('input[data-field="sellingPrice"]');
+
+          const validation = validateItemInput(
+            nameEl.value,
+            qtyEl.value,
+            purchaseEl.value,
+            sellingEl.value
+          );
+
+          if (!validation.valid) {
+            formError.textContent = `Edit error: ${validation.message}`;
+            return;
+          }
+
+          formError.textContent = "";
+          items = items.map((item) =>
+            item.id === id ? { ...item, ...validation.data } : item
+          );
+          editingId = null;
+          saveToStorage();
+          renderAll();
+        } else if (action === "delete") {
+          items = items.filter((item) => item.id !== id);
+          if (editingId === id) editingId = null;
+          saveToStorage();
+          renderAll();
+        }
+      });
+
+      clearAllBtn.addEventListener("click", function () {
+        if (items.length === 0) return;
+        const confirmed = window.confirm(
+          "Are you sure you want to clear all inventory items? This cannot be undone."
+        );
+        if (!confirmed) return;
+
+        items = [];
+        editingId = null;
+        formError.textContent = "";
+        saveToStorage();
+        renderAll();
+      });
+
+      // Initialize
+      applyTheme(loadSavedTheme());
+      items = loadFromStorage();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
